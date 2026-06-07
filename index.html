@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-id="th-modified">Portfolio | Nguyễn Viết Tùng</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-50: #EBF4FF;
+    --blue-100: #C3DFFE;
+    --blue-600: #1A56DB;
+    --blue-700: #1342B5;
+    --blue-900: #0A2163;
+    --gray-50: #F8F9FA;
+    --gray-100: #F1F3F5;
+    --gray-200: #E9ECEF;
+    --gray-400: #ADB5BD;
+    --gray-600: #6C757D;
+    --gray-800: #343A40;
+    --gray-900: #212529;
+    --white: #FFFFFF;
+    --accent: #1A56DB;
+    --accent-light: #EBF4FF;
+    --text-primary: #1a1a2e;
+    --text-secondary: #555566;
+    --border: #DEE2E6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-primary);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem; color: var(--text-primary); text-decoration: none;
+    letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-secondary);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 2rem 60px;
+    background: linear-gradient(160deg, var(--white) 60%, var(--blue-50) 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,86,219,0.06) 0%, transparent 70%);
+  }
+  .hero-inner {
+    max-width: 1000px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent-light); color: var(--blue-700);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.8px;
+    text-transform: uppercase; padding: 6px 14px;
+    border-radius: 100px; margin-bottom: 1.5rem;
+    border: 1px solid var(--blue-100);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    line-height: 1.15; color: var(--text-primary);
+    margin-bottom: 1rem; letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    color: var(--text-secondary); font-size: 1rem;
+    font-weight: 300; margin-bottom: 2rem; max-width: 420px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: white;
+    padding: 12px 24px; border-radius: 8px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--blue-700); transform: translateY(-1px); }
+
+  .hero-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 40px rgba(26,86,219,0.08);
+  }
+  .hero-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-900));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem; margin-bottom: 1.2rem;
+  }
+  .hero-card h3 {
+    font-size: 1.1rem; font-weight: 600; margin-bottom: 4px;
+  }
+  .hero-card .role {
+    color: var(--accent); font-size: 0.85rem; font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .info-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 0; border-top: 1px solid var(--gray-100);
+    font-size: 0.88rem;
+  }
+  .info-label { color: var(--text-secondary); min-width: 90px; flex-shrink: 0; }
+  .info-val { color: var(--text-primary); font-weight: 500; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.2rem; }
+  .pill {
+    background: var(--gray-100); color: var(--text-secondary);
+    font-size: 0.78rem; padding: 4px 10px; border-radius: 100px;
+    font-weight: 500;
+  }
+  .pill.blue { background: var(--blue-50); color: var(--blue-700); }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 80px 2rem; }
+  section:nth-child(even) { background: var(--gray-50); }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: var(--text-primary); margin-bottom: 1rem;
+    letter-spacing: -0.3px;
+  }
+  .section-desc {
+    color: var(--text-secondary); font-size: 0.95rem;
+    max-width: 600px; margin-bottom: 3rem;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-grid {
+    display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; align-items: start;
+  }
+  .about-text p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.95rem; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--accent); display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+
+  /* ===== PROJECTS ===== */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .project-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.8rem;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .project-card:hover {
+    box-shadow: 0 8px 32px rgba(26,86,219,0.1);
+    border-color: var(--blue-100);
+    transform: translateY(-2px);
+  }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--blue-50); display: flex; align-items: center;
+    justify-content: center; font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .project-num {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.8px;
+    text-transform: uppercase; color: var(--blue-600);
+    margin-bottom: 0.5rem;
+  }
+  .project-card h3 {
+    font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;
+    color: var(--text-primary);
+  }
+  .project-card p { font-size: 0.87rem; color: var(--text-secondary); line-height: 1.6; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+  .tag {
+    font-size: 0.72rem; padding: 3px 9px; border-radius: 100px;
+    font-weight: 500; background: var(--gray-100); color: var(--gray-800);
+  }
+  .view-report-btn {
+    display: inline-block; margin-top: 1rem; font-size: 0.85rem; color: var(--accent);
+    font-weight: 500; text-decoration: none; transition: color 0.2s;
+  }
+  .view-report-btn:hover { color: var(--blue-700); text-decoration: underline; }
+
+  /* ===== MODAL (POPUP) SYSTEM ===== */
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10, 33, 99, 0.4); backdrop-filter: blur(4px);
+    z-index: 1000; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 1.5rem;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: auto; }
+  .modal-container {
+    background: var(--white); width: 100%; max-width: 850px; max-height: 85vh;
+    border-radius: 16px; box-shadow: 0 20px 50px rgba(10,33,99,0.15);
+    display: flex; flex-direction: column; overflow: hidden;
+    transform: translateY(20px); transition: transform 0.3s ease;
+  }
+  .modal-overlay.active .modal-container { transform: translateY(0); }
+  .modal-header {
+    padding: 1.2rem 2rem; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--gray-50);
+  }
+  .modal-title { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--blue-900); }
+  .modal-close {
+    background: none; border: none; font-size: 1.8rem; color: var(--gray-600);
+    cursor: pointer; transition: color 0.2s; line-height: 1;
+  }
+  .modal-close:hover { color: var(--gray-900); }
+  .modal-body { padding: 2rem; overflow-y: auto; font-size: 0.95rem; line-height: 1.7; color: var(--gray-900); }
+  
+  /* Báo cáo Chi tiết styling inside modal */
+  .report-content h1, .report-content h2, .report-content h3, .report-content h4 {
+    color: var(--blue-900); margin-top: 1.5rem; margin-bottom: 0.5rem; font-weight: 600;
+  }
+  .report-content h1 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; border-bottom: 2px solid var(--blue-50); padding-bottom: 0.4rem; text-align: center;}
+  .report-content h2 { font-size: 1.25rem; border-left: 4px solid var(--accent); padding-left: 8px; }
+  .report-content h3 { font-size: 1.1rem; color: var(--blue-700); }
+  .report-content p { margin-bottom: 1rem; text-align: justify; }
+  .report-content ul, .report-content ol { margin-bottom: 1rem; padding-left: 1.5rem; }
+  .report-content li { margin-bottom: 0.4rem; }
+  .report-content code { background: var(--gray-100); color: #d63384; padding: 2px 6px; border-radius: 4px; font-size: 0.88rem; font-family: monospace; }
+  .report-content pre { background: #1e1e1e; color: #d4d4d4; padding: 1.2rem; border-radius: 8px; overflow-x: auto; font-family: monospace; font-size: 0.88rem; margin: 1rem 0; line-height: 1.5; }
+  .report-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+  .report-content th, .report-content td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+  .report-content th { background: var(--blue-50); color: var(--blue-900); font-weight: 600; }
+  .report-content tr:nth-child(even) { background: var(--gray-50); }
+  .report-blockquote { background: var(--blue-50); border-left: 4px solid var(--accent); padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 8px 8px 0; font-style: italic; color: var(--blue-900); }
+  .report-img-placeholder { text-align: center; margin: 1rem 0; background: var(--gray-100); padding: 1rem; border: 1px dashed var(--gray-400); border-radius: 8px; color: var(--gray-600); font-size: 0.85rem; }
+
+  /* ===== SKILLS ===== */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .skill-group {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+  }
+  .skill-group-title {
+    font-size: 0.85rem; font-weight: 600; color: var(--accent);
+    margin-bottom: 1rem; padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--blue-50);
+  }
+  .skill-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.87rem; color: var(--text-secondary);
+    padding: 5px 0;
+  }
+  .skill-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+
+  /* ===== REFLECTION ===== */
+  .reflection-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.5rem;
+    border-left: 4px solid var(--accent);
+  }
+  .reflection-card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem; }
+  .reflection-card p:last-child { margin-bottom: 0; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--text-primary); color: white;
+    padding: 3rem 2rem; text-align: center;
+  }
+  footer .f-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; margin-bottom: 0.5rem;
+  }
+  footer .f-sub { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+  footer .f-year {
+    margin-top: 2rem; color: rgba(255,255,255,0.3);
+    font-size: 0.8rem;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 700px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .hero-card { display: none; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">NVT</a>
+    <ul class="nav-links">
+      <li><a href="#about">Giới thiệu</a></li>
+      <li><a href="#projects">Bài tập</a></li>
+      <li><a href="#skills">Kỹ năng</a></li>
+      <li><a href="#reflection">Tổng kết</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Portfolio Kỹ thuật số · 2025–2026</div>
+      <h1>Nguyễn Viết<br><span>Tùng</span></h1>
+      <p class="hero-sub">
+        Sinh viên Hệ Thống Thông Tin — Đại học Công nghệ, ĐHQG Hà Nội.<br>
+        Portfolio tổng hợp kết quả học tập từ môn <em>Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ Nhân tạo</em>.
+      </p>
+      <a href="#projects" class="hero-cta">Xem các bài tập →</a>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-avatar">NVT</div>
+      <h3>Nguyễn Viết Tùng</h3>
+      <div class="role">Sinh viên Hệ Thống Thông Tin</div>
+      <div class="info-row">
+        <span class="info-label">Trường</span>
+        <span class="info-val">ĐH Công nghệ – ĐHQG Hà Nội</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Chuyên ngành</span>
+        <span class="info-val">Hệ Thống Thông Tin</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Môn học</span>
+        <span class="info-val">Nhập môn Công nghệ số &amp; AI</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Năm học</span>
+        <span class="info-val">2025 – 2026</span>
+      </div>
+      <div class="skill-pills">
+        <span class="pill blue">AI Tools</span>
+        <span class="pill blue">Research</span>
+        <span class="pill">Prompt Engineering</span>
+        <span class="pill">Digital Literacy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">Giới thiệu</div>
+    <h2 class="section-title">Về bản thân</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Mình là Nguyễn Viết Tùng, sinh viên chuyên ngành Hệ Thống Thông Tin tại Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội. Với nền tảng từ khoa học tự nhiên, mình luôn có tư duy phân tích và yêu thích tìm hiểu cách công nghệ ứng dụng trong thực tiễn.
+        </p>
+        <p>
+          Portfolio này được xây dựng trong khuôn khổ môn học <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân tạo</strong>, nhằm tổng hợp và trình bày các kỹ năng số đã tích lũy qua 6 bài tập thành phần — từ quản lý tệp tin cơ bản đến tư duy đạo đức khi sử dụng AI trong học tập và nghiên cứu.
+        </p>
+        <p>
+          Mục tiêu của Portfolio này là thể hiện năng lực kỹ thuật số, lưu trữ sản phẩm cá nhân để dễ dàng truy cập và chia sẻ, đồng thời định hướng phát triển bản thân trong môi trường học tập và làm việc số hiện đại.
+        </p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-num">6</span>
+          <span class="stat-label">Bài tập hoàn thành</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">5</span>
+          <span class="stat-label">Bài báo khoa học phân tích</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">4+</span>
+          <span class="stat-label">Công cụ AI đã dùng</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">1</span>
+          <span class="stat-label">Học kỳ thực hành</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Bài tập thành phần</div>
+    <h2 class="section-title">Các dự án &amp; kết quả học tập</h2>
+    <p class="section-desc">Tổng hợp 6 bài tập từ Bài 1 đến Bài 6. <strong>Nhấp chuột vào bất kỳ bài tập nào dưới đây để xem báo cáo chi tiết đầy đủ.</strong></p>
+
+    <div class="projects-grid">
+
+      <div class="project-card" onclick="openModal('modal-bai1')">
+        <div class="project-icon">🗂️</div>
+        <div class="project-num">Bài 1 · Mục 1.4</div>
+        <h3>Thao tác cơ bản với tệp tin và thư mục</h3>
+        <p>Xây dựng cấu trúc thư mục tối ưu theo nguyên tắc đặt tên khoa học: <code>ThucHanh_HoTenSinhVien</code>. Thực hành tạo, đổi tên, sao chép, di chuyển và xoá tệp tin trên Windows File Explorer. Chụp ảnh màn hình minh hoạ kèm giải thích quy tắc đặt tên.</p>
+        <div class="project-tags">
+          <span class="tag">Windows</span>
+          <span class="tag">File Explorer</span>
+          <span class="tag">Quản lý tệp tin</span>
+        </div>
+        <span class="view-report-btn">Xem báo cáo chi tiết →</span>
+      </div>
+
+      <div class="project-card" onclick="openModal('modal-bai2')">
+        <div class="project-icon">🔍</div>
+        <div class="project-num">Bài 2 · Mục 2.4</div>
+        <h3>Tìm kiếm và đánh giá thông tin học thuật</h3>
+        <p>Sử dụng các toán tử tìm kiếm nâng cao trên Google Scholar, PubMed và các nền tảng AI search. Nghiên cứu sâu và đánh giá độ tin cậy của tài liệu hướng đối tượng (OOP) trong ngôn ngữ Java, lập bảng hệ thống nguồn minh chứng học thuật.</p>
+        <div class="project-tags">
+          <span class="tag">OOP Java</span>
+          <span class="tag">Google Scholar</span>
+          <span class="tag">CRAAP Test</span>
+          <span class="tag">Peer-reviewed</span>
+        </div>
+        <span class="view-report-btn">Xem báo cáo chi tiết →</span>
+      </div>
+
+      <div class="project-card" onclick="openModal('modal-bai3')">
+        <div class="project-icon">💬</div>
+        <div class="project-num">Bài 3 · Mục 3.4</div>
+        <h3>Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+        <p>Nghiên cứu kỹ thuật Prompt Engineering áp dụng vào môn học Lập trình hướng đối tượng trong Java. So sánh định lượng và cấu trúc giữa Prompt cơ bản, Prompt cải tiến và Prompt nâng cao trên mô hình ngôn ngữ lớn (ChatGPT).</p>
+        <div class="project-tags">
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Role Prompting</span>
+          <span class="tag">Java OOP Study</span>
+        </div>
+        <span class="view-report-btn">Xem báo cáo chi tiết →</span>
+      </div>
+
+      <div class="project-card" onclick="openModal('modal-bai4')">
+        <div class="project-icon">🤝</div>
+        <div class="project-num">Bài 4 · Mục 4.4</div>
+        <h3>Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h3>
+        <p>Báo cáo cá nhân về kết quả sử dụng bộ công cụ hợp tác trực tuyến (Google Drive, Google Docs, Zalo) để phân chia công việc, quản lý tài liệu và duy trì tiến độ hiệu quả trong đồ án nghiên cứu ứng dụng AI nhóm 36.</p>
+        <div class="project-tags">
+          <span class="tag">Google Drive</span>
+          <span class="tag">Google Docs</span>
+          <span class="tag">Zalo Collaboration</span>
+          <span class="tag">Teamwork</span>
+        </div>
+        <span class="view-report-btn">Xem báo cáo chi tiết →</span>
+      </div>
+
+      <div class="project-card" onclick="openModal('modal-bai5')">
+        <div class="project-icon">🎨</div>
+        <div class="project-num">Bài 5 · Mục 5.4</div>
+        <h3>Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h3>
+        <p>Báo cáo thực hành sáng tạo nội dung số tích hợp đa công cụ: dùng ChatGPT, Midjourney, và Canva AI để thiết kế chuỗi slide trình bày và Infographic trực quan với chủ đề “Ứng dụng AI trong Quản lý Giao thông Thông minh (Smart Traffic)”.</p>
+        <div class="project-tags">
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Midjourney</span>
+          <span class="tag">Canva AI</span>
+          <span class="tag">Smart Traffic</span>
+        </div>
+        <span class="view-report-btn">Xem báo cáo chi tiết →</span>
+      </div>
+
+      <div class="project-card" onclick="openModal('modal-bai6')">
+        <div class="project-icon">⚖️</div>
+        <div class="project-num">Bài 6 · Mục 6.4</div>
+        <h3>Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h3>
+        <p>Phân tích ranh giới giữa hỗ trợ hợp pháp và gian lận học thuật. Trình bày quy trình thực tế khi làm bài luận “AI trong giáo dục hiện đại”, qua đó thiết lập bộ nguyên tắc cá nhân và mô hình sơ đồ ứng dụng AI có đạo đức.</p>
+        <div class="project-tags">
+          <span class="tag">AI Ethics</span>
+          <span class="tag">Academic Integrity</span>
+          <span class="tag">Responsible AI</span>
+          <span class="tag">Infographic</span>
+        </div>
+        <span class="view-report-btn">Xem báo cáo chi tiết →</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="modal-bai1" class="modal-overlay" onclick="closeModal(event, 'modal-bai1')">
+  <div class="modal-container" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">Báo cáo Bài 1</div>
+      <button class="modal-close" onclick="closeModal(null, 'modal-bai1')">&times;</button>
+    </div>
+    <div class="modal-body report-content">
+      <h1>BÁO CÁO THỰC HÀNH THAO TÁC CƠ BẢN VỚI TỆP TIN VÀ THƯ MỤC</h1>
+      <br>
+      <ol>
+        <li><strong>Mở File Explorer:</strong> Nhấn tổ hợp phím Windows + E hoặc nhấp vào biểu tượng thư mục màu vàng trên thanh tác vụ.
+          <div class="report-img-placeholder">[Minh chứng: Hình ảnh thanh tác vụ chứa thanh tìm kiếm, trình duyệt Opera, Microsoft Teams, Edge, File Explorer được khoanh đỏ, Spotify, Cốc Cốc, Chrome, MS Word]</div>
+        </li>
+        <li><strong>Truy cập ổ đĩa/thư mục:</strong> Ở cột bên trái, nhấp vào This PC, sau đó nhấp đúp vào một ổ đĩa không phải ổ hệ thống (ví dụ: ổ D: hoặc E:). Nếu chỉ có ổ C:, hãy vào thư mục Documents.
+          <div class="report-img-placeholder">[Minh chứng: Cây thư mục This PC đang mở vùng Windows (C:)]</div>
+        </li>
+        <li><strong>Tạo thư mục mới:</strong> Nhấp chuột phải vào một khoảng trống -> chọn New -> Folder. Đặt tên thư mục là <code>ThucHanh_hotensinhvien</code> (ví dụ cụ thể ở đây là: <code>ThucHanh_Nguyễn Viết Tùng</code>). Nhấn Enter.
+          <div class="report-img-placeholder">[Minh chứng: Vùng nội dung ổ C đang chọn thư mục mới được khởi tạo ở dưới cùng có tên "ThucHanh_Nguyễn Viết Tùng" vào lúc 07/03/2026 20:58]</div>
+        </li>
+        <li><strong>Vào thư mục vừa tạo:</strong> Nhấp đúp vào thư mục <code>ThucHanh_Nguyễn Viết Tùng</code>.
+          <div class="report-img-placeholder">[Minh chứng: Cửa sổ trống bên trong thư mục "ThucHanh_Nguyễn Viết Tùng", hiển thị trạng thái "This folder is empty."]</div>
+        </li>
+        <li><strong>Tạo tệp tin văn bản:</strong> Nhấp chuột phải vào khoảng trống -> New -> Text Document. Đặt tên là <code>GhiChu.txt</code>. Nhấn Enter.
+          <div class="report-img-placeholder">[Minh chứng: Một file văn bản tên "GhiChu.txt" được tạo mới thành công bên trong thư mục]</div>
+        </li>
+        <li><strong>Đổi tên tệp tin:</strong> Nhấp chuột phải vào tệp <code>GhiChu.txt</code> -> chọn Rename. Đổi tên thành <code>GhiChuQuanTrong.txt</code>. Nhấn Enter.
+          <div class="report-img-placeholder">[Minh chứng: File văn bản hiển thị tên mới sau khi đổi: "GhiChuQuanTrong.txt" dung lượng 0 KB]</div>
+        </li>
+        <li><strong>Tạo thư mục con:</strong> Trong thư mục <code>ThucHanh_Nguyễn Viết Tùng</code>, nhấp chuột phải -> New -> Folder. Đặt tên là <code>TaiLieu</code>.
+          <div class="report-img-placeholder">[Minh chứng: Giao diện chứa 1 thư mục tên "TaiLieu" và 1 file tên "GhiChuQuanTrong.txt"]</div>
+        </li>
+        <li><strong>Sao chép tệp tin (Copy & Paste):</strong>
+          <ul>
+            <li>Nhấp chuột phải vào tệp <code>GhiChuQuanTrong.txt</code> -> chọn Copy (hoặc chọn tệp rồi nhấn Ctrl + C).</li>
+            <li>Nhấp đúp vào thư mục <code>TaiLieu</code>, nhấp chuột phải vào khoảng trống bên trong -> chọn Paste (hoặc nhấn Ctrl + V).</li>
+            <li>Bây giờ bạn có một bản sao của tệp trong thư mục <code>TaiLieu</code>.</li>
+          </ul>
+          <div class="report-img-placeholder">[Minh chứng: Chuột phải vào file GhiChuQuanTrong.txt chọn biểu tượng Copy]</div>
+          <div class="report-img-placeholder">[Minh chứng: Truy cập vào bên trong TaiLieu và dán thành công file GhiChuQuanTrong.txt]</div>
+        </li>
+        <li><strong>Di chuyển tệp tin (Cut & Paste):</strong>
+          <ul>
+            <li>Quay lại thư mục <code>ThucHanh_Nguyễn Viết Tùng</code>. Tạo một tệp mới tên là <code>DiChuyen.txt</code>.</li>
+            <li>Nhấp chuột phải vào tệp <code>DiChuyen.txt</code> -> chọn Cut (hoặc chọn tệp rồi nhấn Ctrl + X).</li>
+            <li>Nhấp đúp vào thư mục <code>TaiLieu</code>, nhấp chuột phải vào khoảng trống -> chọn Paste (hoặc nhấn Ctrl + V).</li>
+            <li>Tệp gốc đã biến mất khỏi vị trí cũ và chỉ còn ở vị trí mới.</li>
+          </ul>
+          <div class="report-img-placeholder">[Minh chứng: Tệp "DiChuyen.txt" được khởi tạo ngoài thư mục gốc cùng cấp với thư mục TaiLieu]</div>
+          <div class="report-img-placeholder">[Minh chứng: Chuột phải vào tệp DiChuyen.txt, chọn lệnh Cut trên menu ngữ cảnh]</div>
+          <div class="report-img-placeholder">[Minh chứng: Di chuyển thành công file DiChuyen.txt nằm gọn bên trong thư mục con TaiLieu]</div>
+        </li>
+        <li><strong>Xóa tệp tin:</strong> Trong thư mục <code>TaiLieu</code>, nhấp chuột phải vào tệp <code>GhiChuQuanTrong.txt</code> -> chọn Delete. Tệp sẽ được chuyển vào Thùng rác (Recycle Bin).
+          <div class="report-img-placeholder">[Minh chứng: Thao tác chọn biểu tượng thùng rác (Delete) trên thanh lệnh đối với file GhiChuQuanTrong.txt]</div>
+        </li>
+        <li><strong>Xóa vĩnh viễn:</strong> Chọn tệp <code>DiChuyen.txt</code>, nhấn giữ phím Shift và nhấn phím Delete. Một cảnh báo sẽ hiện ra. Nếu đồng ý (chọn Yes), tệp sẽ bị xóa vĩnh viễn mà không qua Thùng rác.
+          <div class="report-img-placeholder">[Minh chứng: Hộp thoại "Delete File" của hệ thống hiện lên hỏi "Are you sure you want to permanently delete this file?"]</div>
+        </li>
+        <li><strong>Khôi phục từ Thùng rác (Tùy chọn):</strong> Tìm biểu tượng Recycle Bin trên màn hình nền, nhấp đúp để mở. Tìm tệp <code>GhiChuQuanTrong.txt</code> đã xóa, nhấp chuột phải vào nó và chọn Restore. Tệp sẽ quay trở lại vị trí ban đầu trước khi xóa.
+          <div class="report-img-placeholder">[Minh chứng: Cửa sổ Recycle Bin đang hiển thị rất nhiều file .class cũ và tệp GhiChuQuanTrong.txt ở cuối cùng đang được nhấn chuột phải chọn lệnh Restore]</div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div id="modal-bai2" class="modal-overlay" onclick="closeModal(event, 'modal-bai2')">
+  <div class="modal-container" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">Báo cáo Bài 2</div>
+      <button class="modal-close" onclick="closeModal(null, 'modal-bai2')">&times;</button>
+    </div>
+    <div class="modal-body report-content">
+      <h1>BÁO CÁO: TÌM HIỂU VỀ LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG JAVA</h1>
+      <br>
+      <h2>1. Giới thiệu</h2>
+      <p>Lập trình hướng đối tượng (OOP) là một trong những phương pháp lập trình quan trọng trong khoa học máy tính, đặc biệt được sử dụng rộng rãi trong Java. OOP giúp tổ chức chương trình theo đối tượng, tăng khả năng tái sử dụng và dễ bảo trì. Java là một ngôn ngữ lập trình thuần hướng đối tượng (gần như hoàn toàn), hỗ trợ đầy đủ các tính chất cốt lõi của OOP bao gồm: Đóng gói (Encapsulation), Kế thừa (Inheritance), Đa hình (Polymorphism), và Trừu tượng (Abstraction).</p>
+      
+      <h2>2. Nội dung chính</h2>
+      <h3>2.1. Khái niệm OOP trong Java</h3>
+      <p>OOP là phương pháp lập trình dựa trên việc định nghĩa và thao tác các "đối tượng", trong đó mỗi đối tượng sẽ bao gồm hai thành phần cơ bản:</p>
+      <ul>
+        <li>Thuộc tính (fields - trạng thái, dữ liệu)</li>
+        <li>Phương thức (methods - hành vi, xử lý)</li>
+      </ul>
+      <p>Ví dụ minh họa cấu trúc khai báo lớp đơn giản:</p>
+      <pre>class Dog {
+    String name;
+    void bark() {
+        System.out.println("Woof");
+    }
+}</pre>
+
+      <h3>2.2. Các nguyên lý chính</h3>
+      <ul>
+        <li><strong>Encapsulation (Đóng gói):</strong> Cơ chế ẩn dữ liệu nhạy cảm bên trong class bằng cách sử dụng access modifier thích hợp và cung cấp quyền truy cập gián tiếp thông qua các phương thức public getter/setter.</li>
+        <li><strong>Inheritance (Kế thừa):</strong> Cho phép một class con (subclass) tái sử dụng thuộc tính và phương thức từ một class cha (superclass) bằng từ khóa <code>extends</code>.
+          <pre>class Animal {
+    void eat() {}
+}
+
+class Dog extends Animal {
+}</pre>
+        </li>
+        <li><strong>Polymorphism (Đa hình):</strong> Hiện tượng các đối tượng thuộc các lớp khác nhau có thể phản hồi cùng một thông điệp (gọi cùng một phương thức) theo những cách khác nhau (Overriding/Overloading).
+          <pre>void sound() {
+    System.out.println("Animal sound");
+}</pre>
+        </li>
+        <li><strong>Abstraction (Trừu tượng):</strong> Tập trung vào những đặc điểm cốt lõi của đối tượng và ẩn đi các chi tiết triển khai phức tạp không cần thiết bằng việc dùng abstract class hoặc interface.
+          <pre>abstract class Animal {
+    abstract void sound();
+}</pre>
+        </li>
+      </ul>
+
+      <h2>3. Ứng dụng thực tế</h2>
+      <p>OOP trong Java được ứng dụng vô cùng rộng lớn trong các dự án phát triển phần mềm doanh nghiệp, xây dựng ứng dụng di động Android, lập trình trò chơi (Game development) cũng như thiết kế hệ thống xử lý phía máy chủ (Web backend).</p>
+
+      <h2>4. Nhận xét</h2>
+      <p><strong>Ưu điểm:</strong> OOP giúp mã nguồn trở nên trực quan dễ hiểu, tăng tính mở rộng hệ thống linh hoạt và khả năng tái sử dụng mã nguồn cực tốt, giúp tối ưu chi phí vận hành.</p>
+      <p><strong>Hạn chế:</strong> Cấu trúc mô hình tương đối phức tạp và trừu tượng cao đối với những người mới tiếp cận ban đầu, dễ dẫn đến hiện tượng thiết kế quá đà (over-engineering) nếu tư duy kiến trúc chưa chín muồi.</p>
+
+      <h2>5. Kết luận</h2>
+      <p>Lập trình hướng đối tượng là nền tảng cốt lõi không thể thay thế trong Java và sự phát triển phần mềm hiện đại. Việc nắm vững OOP giúp lập trình viên xây dựng hệ thống quy mô lớn hiệu quả, ổn định và chuyên nghiệp hơn.</p>
+
+      <h2>6. Bảng tổng hợp kèm tài liệu tham khảo</h2>
+      <p>Dưới đây là danh sách tổng hợp, phân tích tài liệu nghiên cứu học thuật về Java OOP được thu thập phục vụ báo cáo:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Tài liệu</th>
+            <th>Nguồn</th>
+            <th>Độ tin cậy</th>
+            <th>Nhận xét</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Effective Java</td>
+            <td>Sách</td>
+            <td>Cao</td>
+            <td>Tác giả nổi tiếng (Joshua Bloch) cung cấp các best practices kiến trúc hệ thống chuyên sâu.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>OOP Concepts in Java – Oracle</td>
+            <td>Website</td>
+            <td>Cao</td>
+            <td>Tài liệu từ trang chính thức của Oracle phát triển và quản lý Java, chuẩn xác tuyệt đối.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Design Patterns</td>
+            <td>Sách</td>
+            <td>Cao</td>
+            <td>Tác phẩm kinh điển giải quyết các bài toán kiến trúc hướng đối tượng mẫu mực.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Java Programming – Wiley</td>
+            <td>Tạp chí</td>
+            <td>Cao</td>
+            <td>Ấn phẩm khoa học peer-reviewed uy tín, chứa nhiều phân tích tối ưu nâng cao.</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>OOP in Java – GeeksforGeeks</td>
+            <td>Web</td>
+            <td>Trung bình</td>
+            <td>Dạng blog hướng dẫn dễ học, dễ hiểu, giàu ví dụ code thực hành trực quan nhưng không mang tính hàn lâm.</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>IEEE paper on OOP</td>
+            <td>Journal</td>
+            <td>Cao</td>
+            <td>Bài báo nghiên cứu khoa học chuyên sâu đánh giá các mô hình lập trình hướng đối tượng.</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>ACM article on Java OOP</td>
+            <td>Journal</td>
+            <td>Cao</td>
+            <td>Bài báo chuyên ngành thuộc thư viện số ACM, có sức nặng học thuật và uy tín trích dẫn rất cao.</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>StackOverflow discussions</td>
+            <td>Forum</td>
+            <td>Thấp</td>
+            <td>Cộng đồng trao đổi gỡ lỗi nhanh, mang tính tự phát, không chính thức và thiếu thẩm định chuyên gia.</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Java: A Beginner's Guide</td>
+            <td>Sách</td>
+            <td>Cao</td>
+            <td>Giáo trình đào tạo căn bản phổ biến trên toàn cầu từ Herbert Schildt.</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Tutorialspoint Java</td>
+            <td>Web</td>
+            <td>Trung bình</td>
+            <td>Hệ thống bài học tra cứu cú pháp cơ bản nhanh chóng, chưa đi sâu phân tích bản chất.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>**Tài liệu tham khảo học thuật trích dẫn đầy đủ:</strong></p>
+      <ul>
+        <li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley.</li>
+        <li>Gamma, E., Helm, R., Johnson, R. & Vlissides, J. (1994). <em>Design Patterns</em>. Addison-Wesley.</li>
+        <li>Oracle (2023). <em>Object-Oriented Programming Concepts</em>. Available at: https://docs.oracle.com</li>
+        <li>Schildt, H. (2020). <em>Java: A Beginner's Guide</em>. McGraw-Hill.</li>
+        <li>GeeksforGeeks (2023). <em>OOP Concepts in Java</em>. Available at: https://www.geeksforgeeks.org</li>
+        <li>IEEE (2022). <em>Object-Oriented Programming Paradigms</em>. IEEE Journal.</li>
+        <li>ACM (2021). <em>Java and Object-Oriented Design</em>. ACM Digital Library.</li>
+        <li>Tutorialspoint (2023). <em>Java OOP Concepts</em>. Available at: https://www.tutorialspoint.com</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="modal-bai3" class="modal-overlay" onclick="closeModal(event, 'modal-bai3')">
+  <div class="modal-container" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">Báo cáo Bài 3</div>
+      <button class="modal-close" onclick="closeModal(null, 'modal-bai3')">&times;</button>
+    </div>
+    <div class="modal-body report-content">
+      <h1>BÁO CÁO: ỨNG DỤNG PROMPT TRONG HỌC TẬP MÔN OOP JAVA</h1>
+      <br>
+      <h2>I. Mục tiêu</h2>
+      <p>Mục tiêu của bài tập này là nghiên cứu và áp dụng kỹ năng viết prompt hiệu quả (Prompt Engineering) nhằm khai thác tối đa năng lực phản hồi thông minh của các mô hình ngôn ngữ lớn (tiêu biểu là ChatGPT) vào việc trợ giúp học tập. Qua đó giúp sinh viên tối ưu hóa thời gian tiếp thu, đào sâu nghiên cứu bản chất các khái niệm lập trình hướng đối tượng phức tạp và tự lập lộ trình ôn tập khoa học.</p>
+      
+      <h2>II. Nội dung thực hiện</h2>
+      <p>Sinh viên lựa chọn khảo sát 3 tác vụ cốt lõi thường gặp nhất trong chuỗi hoạt động tự học kỹ thuật:</p>
+      <ul>
+        <li>Tóm tắt tài liệu học thuật kỹ thuật</li>
+        <li>Giải thích khái niệm lập trình trừu tượng phức tạp</li>
+        <li>Tạo bộ câu hỏi chuẩn hóa phục vụ tự ôn tập</li>
+      </ul>
+
+      <h2>III. Thiết kế prompt và so sánh kết quả định lượng</h2>
+      
+      <h3>1. Tác vụ 1: Tóm tắt tài liệu học tập</h3>
+      <ul>
+        <li><strong>Prompt cơ bản:</strong> <code>Tóm tắt đoạn văn sau: [đoạn văn lý thuyết cơ bản về OOP bao gồm 4 tính chất đóng gói, kế thừa, đa hình, trừu tượng]</code>
+          <p><em>Kết quả đầu ra:</em> AI trả về một câu văn diễn đạt xuôi dòng, gộp nội dung lặp lại, ngắn gọn nhưng cấu trúc tương đối phẳng, chưa bật lên được các ý trọng điểm để ghi nhớ nhanh.</p>
+        </li>
+        <li><strong>Prompt cải tiến:</strong> <code>Hãy tóm tắt đoạn văn sau thành 5–7 ý chính, dạng bullet points: [đoạn văn lý thuyết]</code>
+          <p><em>Kết quả đầu ra:</em> Cấu trúc rõ ràng hơn hẳn, tách biệt rõ ràng thành các dòng gạch đầu dòng trực quan, liệt kê tường minh tên của từng đặc tính (đóng gói, kế thừa, đa hình, trừu tượng) giúp người đọc dễ quét thông tin.</p>
+        </li>
+        <li><strong>Prompt nâng cao:</strong> <code>Bạn là giảng viên đại học. Hãy tóm tắt theo cấu trúc: chủ đề – ý chính – kết luận. Nội dung tóm tắt: [đoạn văn lý thuyết]</code>
+          <p><em>Kết quả đầu ra:</em> Phản hồi đạt độ chuẩn mực học thuật cao. AI tự động chia tách bố cục chặt chẽ: Nêu rõ <strong>Chủ đề:</strong> Lập trình hướng đối tượng; phân tích sâu hệ thống <strong>Ý chính:</strong> Các tính chất cốt lõi cấu thành; và đưa ra mục <strong>Kết luận:</strong> Đánh giá phương pháp luận này là cách tiếp cận hiệu quả giúp nâng cao chất lượng phần mềm phần cứng.</p>
+        </li>
+      </ul>
+
+      <h3>2. Tác vụ 2: Giải thích khái niệm</h3>
+      <ul>
+        <li><strong>Prompt cơ bản:</strong> <code>Giải thích OOP trong Java</code>
+          <p><em>Kết quả đầu ra:</em> AI giải thích định nghĩa hàn lâm theo giáo trình, liệt kê khái niệm Class và Object bằng lý thuyết khô khan, kèm đoạn code ví dụ khai báo lớp <code>Student</code> có thuộc tính <code>name, age</code> và khởi tạo cơ bản nhưng chưa gắn liền thực tế đời sống.</p>
+        </li>
+        <li><strong>Prompt cải tiến:</strong> <code>Giải thích OOP một cách dễ hiểu cho người mới, kèm ví dụ.</code>
+          <p><em>Kết quả đầu ra:</em> Cách tiếp cận vô cùng gần gũi. AI ví von thế giới phần mềm giống như đời thực nơi mọi thứ là đối tượng. Nó lấy ví dụ một chiếc xe (Car) làm mẫu: Thuộc tính là màu sắc, tốc độ; Hành động là chạy, phanh. Lớp <code>Car</code> là bản thiết kế, còn chiếc xe cụ thể bạn đi là đối tượng, giúp người mới nắm bắt bản chất chỉ trong vài giây.</p>
+        </li>
+        <li><strong>Prompt nâng cao:</strong> <code>Bạn là giáo viên. Hãy giải thích OOP theo cấu trúc: Định nghĩa - 4 tính chất - Ví dụ - So sánh</code>
+          <p><em>Kết quả đầu ra:</em> Câu trả lời toàn diện tuyệt đối cho một tiết học. AI biên soạn đầy đủ từ định nghĩa chính quy, chia nhỏ phân tích bản chất 4 tính chất kèm code Java minh họa tính kế thừa (lớp <code>Dog extends Animal</code> ghi đè hàm <code>sound()</code>) và đặc biệt lập bảng so sánh chi tiết giữa lập trình hướng đối tượng (OOP) và lập trình thủ tục (Procedural) về cách tổ chức mã, khả năng tái sử dụng và bảo trì.</p>
+        </li>
+      </ul>
+
+      <h3>3. Tác vụ 3: Tạo câu hỏi ôn tập</h3>
+      <ul>
+        <li><strong>Prompt cơ bản:</strong> <code>Tạo câu hỏi về OOP</code>
+          <p><em>Kết quả đầu ra:</em> Trả về danh sách 20 câu hỏi tự luận phân cấp từ mức cơ bản (OOP là gì, phân biệt class/object) cho tới mức nâng cao, câu hỏi tư duy bản chất như "Tại sao abstract class không thể tạo đối tượng trực tiếp?". Rất tốt cho ôn tập sâu nhưng khó tự chấm điểm nhanh.</p>
+        </li>
+        <li><strong>Prompt cải tiến:</strong> <code>Tạo 10 câu hỏi trắc nghiệm có đáp án</code>
+          <p><em>Kết quả đầu ra:</em> AI thiết lập ngay hệ thống 10 câu hỏi trắc nghiệm khách quan chuẩn dạng chuẩn hóa bốn lựa chọn A, B, C, D kèm theo công bố nhãn đáp án đúng ngay dưới mỗi câu (Ví dụ câu hỏi về từ khóa kế thừa chọn <code>extends</code>, tính chất giấu dữ liệu chọn <code>Đóng gói</code>).</p>
+        </li>
+        <li><strong>Prompt nâng cao:</strong> <code>Tạo bộ câu hỏi gồm: Trắc nghiệm, Tự luận, Bài tập code. Có đáp án chi tiết.</code>
+          <p><em>Kết quả đầu ra:</em> Sản phẩm đầu ra đạt mức hoàn hảo cho một đề thi thử. Phân chia rõ ràng thành Phần 1 (Trắc nghiệm kiến thức nền tảng), Phần 2 (Tự luận giải thích bản chất kèm tiêu chí so sánh), Phần 3 (Bài tập lập trình yêu cầu thiết kế lớp SinhVien hoàn chỉnh đầy đủ thuộc tính, getter/setter, hiển thị dữ liệu và bài tập đa hình kế thừa có kèm sẵn lời giải mã nguồn mẫu chính xác).</p>
+        </li>
+      </ul>
+
+      <h2>IV. Kết quả thử nghiệm và đánh giá tổng hợp</h2>
+      <h3>1. Nhận xét chung</h3>
+      <p>Qua thực nghiệm đối sánh, chất lượng câu trả lời phụ thuộc tuyến tính vào độ chi tiết và kỹ thuật viết câu lệnh. Prompt cơ bản cho kết quả ngắn và chung chung. Prompt cải tiến định hình rõ ràng định dạng output mong muốn. Prompt nâng cao mang lại giá trị tri thức sâu sắc và ứng dụng cao nhất.</p>
+      
+      <h3>2. Bảng so sánh các loại Prompt</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Loại Prompt</th>
+            <th>Ưu điểm</th>
+            <th>Nhược điểm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cơ bản</strong></td>
+            <td>Tốc độ viết nhanh, thao tác đơn giản, không tốn thời gian suy nghĩ câu lệnh.</td>
+            <td>Câu trả lời sơ sài, thiếu chiều sâu chi tiết, định dạng hiển thị không tối ưu, dễ bị lan man.</td>
+          </tr>
+          <tr>
+            <td><strong>Cải tiến</strong></td>
+            <td>Định hướng rõ ràng định dạng mong muốn (bullet points, số lượng câu hỏi, đối tượng tiếp nhận).</td>
+            <td>Chất lượng nội dung chuyên môn đôi khi chưa đạt độ sâu học thuật cao nhất.</td>
+          </tr>
+          <tr>
+            <td><strong>Nâng cao</strong></td>
+            <td>Kết quả đầu ra chi tiết, độ chính xác cao, bố cục phân lớp khoa học, đáp ứng trọn vẹn yêu cầu.</td>
+            <td>Yêu cầu câu lệnh dài, người dùng cần trang bị tư duy và kỹ năng thiết kế prompt hệ thống.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>V. Phân tích nguyên nhân hiệu quả</h2>
+      <p>Mẫu thiết kế Prompt nâng cao đạt hiệu quả vượt trội nhờ tích hợp đồng thời các kỹ thuật đỉnh cao của Prompt Engineering:</p>
+      <ul>
+        <li><strong>Role prompting:</strong> Gán vai trò chuyên gia cụ thể (Giảng viên, giáo viên) buộc AI kích hoạt vùng tri thức chuẩn mực tương ứng.</li>
+        <li><strong>Context & Constraints:</strong> Giới hạn ngữ cảnh và ràng buộc cấu trúc chặt chẽ (định nghĩa - tính chất - ví dụ - so sánh) kiểm soát AI không viết tràn lan.</li>
+        <li><strong>Few-shot / Format Specification:</strong> Chỉ định rõ ràng kiểu dữ liệu đầu ra giúp việc tích hợp vào tài liệu cá nhân vô cùng thuận tiện.</li>
+      </ul>
+
+      <h2>VI. Nguyên tắc viết prompt hiệu quả cá nhân</h2>
+      <p>Từ hành trình thực hành nghiên cứu, bản thân tôi đúc rút bộ quy tắc "vàng" khi làm việc với AI:</p>
+      <ol>
+        <li>Xác định mục tiêu rõ ràng, không mơ hồ.</li>
+        <li>Cung cấp đầy đủ ngữ cảnh nền tảng liên quan.</li>
+        <li>Áp đặt định dạng output mong muốn một cách tường minh.</li>
+        <li>Đưa ra ví dụ minh họa hướng dẫn nếu cần xử lý tác vụ phức tạp (Few-shot).</li>
+        <li>Luôn gán vai trò chuyên gia hành nghề cho mô hình AI trước khi ra lệnh.</li>
+      </ol>
+
+      <h2>VII. Kết luận</h2>
+      <p>Việc làm chủ kỹ năng Prompt Engineering giúp nâng tầm toàn diện hiệu quả tự học học thuật. Sử dụng prompt có cấu trúc biến AI từ một công cụ trò chuyện thông thường thành một trợ lý giáo dục cá nhân thông minh, cung cấp tri thức chính xác, đúng trọng tâm và giàu giá trị thực hành.</p>
+    </div>
+  </div>
+</div>
+
+<div id="modal-bai4" class="modal-overlay" onclick="closeModal(event, 'modal-bai4')">
+  <div class="modal-container" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">Báo cáo Bài 4</div>
+      <button class="modal-close" onclick="closeModal(null, 'modal-bai4')">&times;</button>
+    </div>
+    <div class="modal-body report-content">
+      <h1>BÁO CÁO CÁ NHÂN: KẾT QUẢ SỬ DỤNG CÔNG CỤ TRONG QUẢN LÝ DỰ ÁN NHÓM</h1>
+      <br>
+      <h2>1. Giới thiệu chung</h2>
+      <ul>
+        <li><strong>Tên dự án nhóm:</strong> Nghiên cứu về ứng dụng của AI trong lĩnh vực khoa học kỹ thuật & tự nhiên.</li>
+        <li><strong>Họ và tên sinh viên thực hiện:</strong> Nguyễn Viết Tùng</li>
+        <li><strong>Mã số sinh viên:</strong> 25023390</li>
+        <li><strong>Vai trò trong nhóm:</strong> Thành viên chịu trách nhiệm tìm kiếm nội dung, tổng hợp thông tin học thuật cốt lõi và trực tiếp phân chia điều phối nhiệm vụ cụ thể cho các thành viên khác trong nhóm.</li>
+      </ul>
+      <p>Trong suốt tiến trình triển khai nghiên cứu dự án đồ án môn học, tôi đã chủ động định hướng và áp dụng hệ thống bộ công cụ kỹ thuật số đa nền tảng hiện đại nhằm tối ưu hóa triệt để hiệu suất làm việc của cá nhân đồng thời thúc đẩy khả năng phối hợp nhịp nhàng giữa các thành viên, bao gồm: Google Drive, Google Docs và mạng lưới giao tiếp Zalo.</p>
+      
+      <h2>2. Mô tả chi tiết việc sử dụng công cụ thực tế</h2>
+      
+      <h3>2.1. Quản lý tài liệu và Soạn thảo đồng thời (Google Docs & Google Drive)</h3>
+      <ul>
+        <li><strong>Mục đích:</strong> Xây dựng không gian lưu trữ tập trung dữ liệu tài nguyên số của dự án, loại bỏ hoàn toàn việc phân mảnh thông tin và triển khai soạn thảo thời gian thực (real-time co-authoring) cho báo cáo giữa kỳ cùng tài liệu đặc tả yêu cầu hệ thống (SRS).</li>
+        <li><strong>Cách thức thực hiện:</strong>
+          <ul>
+            <li>Quy hoạch cấu trúc cây thư mục khoa học trên Google Drive phân tách rõ rệt các phân vùng: <code>01_TaiLieuThamKhao</code>, <code>02_FileThuyetTrinh</code>, <code>03_BaoCaoTienDo</code>.</li>
+            <li>Khởi tạo và chia sẻ liên kết quyền chỉnh sửa tệp Google Docs tổng hợp, trực tiếp biên soạn phân mục kiến thức chuyên sâu về "ứng dụng của AI trong khoa học kỹ thuật & tự nhiên" phục vụ cho bài thuyết trình chung trước lớp.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>2.2. Giao tiếp, Trao đổi và Giám sát tiến độ (Zalo)</h3>
+      <ul>
+        <li><strong>Mục đích:</strong> Duy trì kênh thông tin thông suốt liên tục, cập nhật báo cáo tiến độ hàng ngày, thực hiện phân rã đầu việc (WBS) và kiểm soát chất lượng đầu ra (QA) của từng phần việc được giao cho mỗi thành viên.</li>
+        <li><strong>Minh chứng thực tế từ hệ thống:</strong>
+          <div class="report-img-placeholder">[Minh chứng màn hình Zalo "Công nghệ số Nhóm 36" gồm 5 thành viên: Tài khoản Tùng Nguyễn gửi lời thoại thuyết trình, đôn đốc các bạn tự quay video gửi Tuấn biên tập, nhắc nhở Tuấn chỉnh sửa dựa trên gợi ý ChatGPT để được cộng điểm sáng tạo, đính kèm file "Bài tập nhóm CNS nhóm 36.docx" và tag giao việc chi tiết cho bạn Phạm Trọng làm slide theo dàn ý]</div>
+          <div class="report-img-placeholder">[Minh chứng đoạn hội thoại tiếp theo: Thành viên Nguyễn Vũ Mạnh Tiến xác nhận nội dung, trao đổi kỹ thuật quay dựng hình, Phạm Trọng phản hồi xác nhận quy trình ghép phông xanh để hỗ trợ Tuấn xử lý hậu kỳ chuyên nghiệp]</div>
+        </li>
+      </ul>
+
+      <h2>3. Phân tích đánh giá hiệu quả và Thách thức thực tế</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Công cụ</th>
+            <th>Hiệu quả vận hành thực tế</th>
+            <th>Thách thức & Hạn chế gặp phải</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Google Docs</strong></td>
+            <td>Hỗ trợ tuyệt vời cho phép đồng thời nhiều nhân sự cùng chỉnh sửa mã nguồn văn bản cùng một thời điểm, loại bỏ xung đột phiên bản file (version control conflict) vô cùng triệt để.</td>
+            <td>Hệ thống định dạng cấu trúc văn bản (formatting) đôi khi xảy ra hiện tượng bị xô lệch, nhảy dòng phức tạp khi người dùng sao chép nội dung từ các nguồn bên ngoài vào.</td>
+          </tr>
+          <tr>
+            <td><strong>Google Drive</strong></td>
+            <td>Khả năng tìm kiếm, định vị tài liệu chứng từ diễn ra cực kỳ nhanh chóng và chuẩn xác nhờ tích hợp bộ lọc tìm kiếm thông minh từ Google.</td>
+            <td>Quy trình cấu hình và quản lý phân quyền truy cập chi tiết (đọc/nhận xét/sửa) cho từng nhóm đối tượng cần sự bao quát cẩn trọng để tránh rò rỉ dữ liệu.</td>
+          </tr>
+          <tr>
+            <td><strong>Zalo</strong></td>
+            <td>Kênh tương tác nhanh tức thời, giúp cá nhân tôi kiểm soát chính xác danh sách các đầu việc (tasklist) cần hoàn thiện, giảm thiểu tối đa hiện tượng quên hoặc sót nhiệm vụ.</td>
+            <td>Do luồng thảo luận diễn ra liên tục với mật độ cao, các tin nhắn phân công chỉ đạo cốt lõi đôi khi xảy ra tình trạng bị trôi đi, đòi hỏi phải ghim (pin) thông điệp quan trọng.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. Bài học kinh nghiệm quý báu</h2>
+      <p>Việc khai thác và làm chủ thành thạo hệ sinh thái các công cụ quản trị số giúp bản thân tôi không chỉ hoàn thành xuất sắc các chỉ tiêu công việc cá nhân mà còn chứng minh năng lực lãnh đạo, tinh thần trách nhiệm cao đối với tập thể. Tôi nhận thức sâu sắc rằng, công nghệ chỉ là điều kiện cần, chính tư duy tổ chức logic kết hợp năng lực giao tiếp nhân sự khéo léo thông qua công cụ số (Digital Communication) mới là chìa khóa vàng thắt chặt sợi dây liên kết, duy trì động lực và sự đồng bộ tuyệt đối giữa các thành viên khi làm việc trong mô hình từ xa (Remote teamwork).</p>
+      <p>Trong các giai đoạn phát triển tiếp theo của lộ trình học tập, tôi sẽ nghiên cứu tích hợp thêm các công cụ quản lý chuyên sâu như Trello hay Jira nhằm nâng cao năng lực đồng bộ hóa trực quan tiến độ công việc một cách chuyên nghiệp hơn nữa.</p>
+    </div>
+  </div>
+</div>
+
+<div id="modal-bai5" class="modal-overlay" onclick="closeModal(event, 'modal-bai5')">
+  <div class="modal-container" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">Báo cáo Bài 5</div>
+      <button class="modal-close" onclick="closeModal(null, 'modal-bai5')">&times;</button>
+    </div>
+    <div class="modal-body report-content">
+      <h1>BÁO CÁO THỰC HÀNH: ỨNG DỤNG AI TRONG SÁNG TẠO NỘI DUNG SỐ</h1>
+      <br>
+      <h2>I. Giới thiệu tổng quan</h2>
+      <p>Trong bối cảnh làn sóng cách mạng công nghệ hiện đại bùng nổ, trí tuệ nhân tạo tạo sinh (Generative AI) đang tái định hình sâu sắc toàn bộ cấu trúc ngành sáng tạo nội dung số. Các mô hình thuật toán tiên tiến sở hữu năng lực vượt trội, đồng hành cùng con người trong việc tối ưu hóa quy trình sản xuất văn bản, kết xuất đồ họa thiết kế nghệ thuật đỉnh cao, giúp rút ngắn thời gian sản xuất và gia tăng hàm lượng đổi mới sáng tạo trong công việc.</p>
+      <p>Trong khuôn khổ bài thực hành thực tế này, em đã tiến hành xây dựng và phát triển một dự án truyền thông tích hợp với chủ đề chuyên môn thời sự: <strong>“Ứng dụng AI trong Quản lý Giao thông Thông minh (Smart Traffic)”</strong>. Sản phẩm đầu ra cuối cùng được cấu trúc đồng bộ dưới dạng chuỗi slide thuyết trình học thuật kết hợp ấn phẩm Infographic trực quan sinh động.</p>
+      
+      <h2>II. Mục tiêu dự án</h2>
+      <ul>
+        <li>Nghiên cứu cơ chế phối hợp nhịp nhàng giữa các hệ sinh thái công cụ AI chuyên biệt trong quy trình thiết kế nội dung khép kín.</li>
+        <li>Rèn luyện chuyên sâu kỹ năng kỹ nghệ viết câu lệnh (Prompt Engineering) để khai thác tối đa tài nguyên từ hệ thống AI.</li>
+        <li>Tích hợp và đóng gói đa sản phẩm đầu ra (văn bản, hình ảnh, bố cục) thành một chỉnh thể nội dung số hoàn thiện, có giá trị ứng dụng cao.</li>
+        <li>Đánh giá khách quan, đa chiều về mặt lợi ích, các rào cản kỹ thuật và tư duy đạo đức học thuật khi ứng dụng công nghệ tạo sinh.</li>
+      </ul>
+
+      <h2>III. Hệ thống các công cụ AI đã ứng dụng triển khai</h2>
+      
+      <h3>1. Công cụ AI tạo sinh văn bản: ChatGPT</h3>
+      <ul>
+        <li><strong>Mục đích sử dụng:</strong> Khảo sát tổng quan bản chất công nghệ Smart Traffic, biên tập kịch bản chi tiết cho bài thuyết trình, phác thảo dàn ý sơ bộ phần mở đầu/kết luận, gợi ý các hướng tiếp cận độc đáo và trực tiếp hỗ trợ tạo sinh bộ khung prompt cho công cụ vẽ tranh AI.</li>
+        <li><strong>Ví dụ prompt thực tế đã vận hành:</strong>
+          <ul>
+            <li><code>“Hãy viết ngắn gọn về ứng dụng AI trong quản lý giao thông thông minh.”</code></li>
+            <li><code>“Hãy tạo nội dung thuyết trình về Smart Traffic dành cho đối tượng sinh viên đại học kỹ thuật, yêu cầu ngôn ngữ khoa học nhưng trực quan.”</code></li>
+          </ul>
+        </li>
+        <li><strong>Kết quả thu được:</strong> ChatGPT kết xuất dữ liệu văn bản có cấu trúc mạch lạc, phân tách luận điểm rõ ràng. Tuy nhiên, để sản phẩm mang đậm dấu ấn cá nhân, em đã tiến hành rà soát ngữ pháp, tái cấu trúc câu từ và hiệu chỉnh thuật ngữ chuyên ngành sao cho tương thích hoàn hảo với phong cách trình bày cá nhân.</li>
+      </ul>
+
+      <h3>2. Công cụ AI tạo sinh hình ảnh chất lượng cao: Midjourney</h3>
+      <ul>
+        <li><strong>Mục đích sử dụng:</strong> Thiết kế hệ thống tư liệu ảnh minh họa độc quyền mang hơi hướng tương lai về các đại đô thị thông minh và hạ tầng giao thông số hóa, phục vụ trực quan cho các slide trình chiếu.</li>
+        <li><strong>Ví dụ prompt thực tế đã vận hành:</strong> <code>“Smart city with AI traffic system, modern roads, smart traffic lights, futuristic style, photorealistic, cinematic lighting, 8k resolution --ar 16:9”</code></li>
+        <li><strong>Kết quả thu được:</strong> Midjourney kết xuất những tác phẩm đồ họa nghệ thuật có độ sắc nét hoàn hảo, màu sắc mang hơi hướng công nghệ hiện đại, đáp ứng trọn vẹn yêu cầu truyền tải thông điệp thị giác của dự án, giúp tăng mạnh tính hấp dẫn trực quan cho bài học.</li>
+      </ul>
+
+      <h3>3. Công cụ AI hỗ trợ thiết kế mỹ thuật: Canva AI</h3>
+      <ul>
+        <li><strong>Mục đích sử dụng:</strong> Tự động hóa quy trình phân chia bố cục không gian, đề xuất bảng màu (palette) công nghệ chuẩn mực, thiết lập cấu trúc khung đồ họa thông tin cho Infographic và tối ưu hóa vị trí các biểu tượng (icons).</li>
+        <li><strong>Ví dụ prompt thực tế đã vận hành:</strong> <code>“Create a modern infographic about AI in Smart Traffic with blue technology theme, clean minimalist layout.”</code></li>
+        <li><strong>Kết quả thu được:</strong> Hệ thống AI của Canva gợi ý các mẫu lưới thiết kế thông minh, tăng tốc độ dàn trang đáng kể. Em đã chủ động can thiệp tinh chỉnh lại các sắc độ màu sắc chủ đạo, thay thế hệ thống text và sắp xếp lại các khối hộp nội dung nhằm đảm bảo tính logic cao nhất cho báo cáo.</li>
+      </ul>
+
+      <h2>IV. Quy trình thực hiện dự án hệ thống (5 Bước)</h2>
+      <ul>
+        <li><strong>Bước 1: Chọn chủ đề định hướng:</strong> Lựa chọn bài toán “Ứng dụng AI trong Quản lý Giao thông Thông minh” vì đây là trục xương sống trong kiến trúc đô thị thông minh toàn cầu, có tác động trực tiếp và to lớn đến bài toán kinh tế - xã hội hiện nay.</li>
+        <li><strong>Bước 2: Phát triển ý tưởng nền tảng bằng AI:</strong> Sử dụng ChatGPT để định nghĩa tường minh khái niệm, bóc tách cấu trúc các thành phần cốt lõi của Smart Traffic và xây dựng sơ đồ kịch bản phân cảnh cho bài thuyết trình.</li>
+        <li><strong>Bước 3: Tạo sinh kho tài nguyên thị giác:</strong> Chuyển đổi các từ khóa nội dung thành các câu lệnh tiếng Anh chuẩn mực để chạy trên Midjourney nhằm thu về các hình ảnh độc quyền về hệ thống camera AI nhận diện biển số, hệ thống đèn tín hiệu tự thích ứng lưu lượng dòng xe.</li>
+        <li><strong>Bước 4: Thiết kế kỹ thuật sản phẩm truyền thông:</strong> Nạp toàn bộ dữ liệu chữ và ảnh vào hệ sinh thái Canva AI, ra lệnh thiết kế đồng bộ slide và Infographic theo chủ đề xanh công nghệ (Blue tech).</li>
+        <li><strong>Bước 5: Chỉnh sửa, thẩm định và hoàn thiện:</strong> Thực hiện quá trình rà soát thủ công nghiêm ngặt: loại bỏ thông tin trùng lặp hoặc có dấu hiệu "ảo tưởng" (hallucination) của AI, bổ sung các số liệu thực tế tại Việt Nam và tích hợp tư duy phản biện cá nhân để đóng gói sản phẩm hoàn thiện cuối cùng.</li>
+      </ul>
+
+      <h2>V. Bảng đối sánh hiệu năng các công cụ Generative AI</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Công cụ AI</th>
+            <th>Ưu điểm cốt lõi</th>
+            <th>Hạn chế kỹ thuật lớn nhất</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ChatGPT</strong></td>
+            <td>Tốc độ xử lý ngôn ngữ cực nhanh, văn phong đa dạng, khả năng gợi mở lên ý tưởng kịch bản vô cùng phong phú.</td>
+            <td>Nếu câu lệnh thiếu ngữ cảnh, dữ liệu trả về đôi khi rơi vào trạng thái chung chung, thiếu chiều sâu thực tế.</td>
+          </tr>
+          <tr>
+            <td><strong>Midjourney</strong></td>
+            <td>Chất lượng hình ảnh xuất sắc, độ sáng tạo đột phá, mang tính nghệ thuật và độ phân giải cao vượt trội.</td>
+            <td>Cơ chế điều khiển chi tiết rất phức tạp, rất khó để tinh chỉnh chính xác các chi tiết nhỏ theo ý muốn ngay từ lần chạy đầu tiên.</td>
+          </tr>
+          <tr>
+            <td><strong>Canva AI</strong></td>
+            <td>Tự động hóa bố cục cực nhanh, giao diện kéo thả trực quan mượt mà, thư viện phần tử đồ họa khổng lồ.</td>
+            <td>Một số mẫu thiết kế dựng sẵn còn mang tính khuôn mẫu, đòi hỏi tư duy mỹ thuật của con người can thiệp sâu để tạo điểm nhấn.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>VI. Phân tích vai trò và ranh giới đạo đức của AI trong sáng tạo</h2>
+      <p><strong>1. Thế mạnh của AI:</strong> Khơi nguồn cảm hứng và giải phóng sức sáng tạo thông qua việc tạo ý tưởng mồi cực nhanh; tối ưu hóa quỹ thời gian tìm kiếm tư liệu thô; sản xuất kho ảnh minh họa chất lượng cao mà không vướng bản quyền phức tạp.</p>
+      <p><strong>2. Rào cản nội tại:</strong> AI hoàn toàn thiếu vắng trải nghiệm cảm xúc thực tế; thông tin khoa học đôi khi chưa cập nhật hoặc thiếu kiểm chứng chính xác; công nghệ hoàn toàn chưa thể thay thế được cái "tôi" độc bản và chiều sâu tư duy logic đỉnh cao của con người.</p>
+      <p><strong>3. Sự dịch chuyển quy trình:</strong> Quá trình sáng tạo truyền thống đi từ: <em>Ý tưởng -> Học kỹ năng công cụ phức tạp -> Tạo sản phẩm (Tốn nhiều thời gian)</em>. Quy trình hiện đại dịch chuyển thành: <em>Ý tưởng -> Viết Prompt điều khiển AI -> Kiểm tra, Giám sát chất lượng và Tinh chỉnh sản phẩm (Nhanh chóng, tập trung vào tư duy kiến trúc)</em>.</p>
+      <p><strong>4. Vấn đề đạo đức cần cân nhắc kỹ lưỡng:</strong> Tuyệt đối không sa đà vào việc lệ thuộc hoàn toàn, lười tư duy; bắt buộc phải thực hiện quy trình kiểm thử chéo (cross-check) độ xác thực dữ liệu; tôn trọng tuyệt đối quyền sở hữu trí tuệ gốc của các tập dữ liệu huấn luyện và phải luôn minh bạch khai báo phần việc có sự đồng hành trợ giúp của AI trong mọi báo cáo.</p>
+
+      <h2>VII. Tổng mục sản phẩm cuối cùng đóng gói</h2>
+      <p>Hệ thống sản phẩm hoàn thiện của đồ án thực hành bao gồm:</p>
+      <ul>
+        <li>Tệp slide bài thuyết trình học thuật hoàn chỉnh về kiến trúc Smart Traffic.</li>
+        <li>Ấn phẩm Infographic dọc độ phân giải cao tóm lược các trụ cột ứng dụng AI trong bài toán giao thông.</li>
+        <li>Hệ thống tư liệu hình ảnh minh họa độc quyền được sinh trích xuất từ Midjourney.</li>
+        <li><strong>Trọng tâm nội dung sản phẩm truyền tải:</strong> Minh chứng AI giúp tối ưu hóa lưu lượng dòng xe giảm thiểu ùn tắc; Camera AI nhận diện hành vi vi phạm pháp luật tức thời và thuật toán tự điều phối đèn tín hiệu thông minh thích ứng theo thời gian thực.</li>
+      </ul>
+
+      <h2>VIII. Kết luận</h2>
+      <p>Trải qua quá trình thực hiện dự án thực hành nghiêm túc, em đã làm chủ được tư duy tích hợp đa công cụ AI vào dòng công việc sáng tạo nội dung số một cách khoa học. Công nghệ dù có thông minh đến đâu cũng chỉ đóng vai trò một người trợ lý đắc lực. Giá trị cốt lõi làm nên sự khác biệt và chiều sâu của sản phẩm truyền thông vẫn nằm ở năng lực phản biện, nhãn quan thẩm mỹ và trách nhiệm học thuật đạo đức của chính người sử dụng.</p>
+    </div>
+  </div>
+</div>
+
+<div id="modal-bai6" class="modal-overlay" onclick="closeModal(event, 'modal-bai6')">
+  <div class="modal-container" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">Báo cáo Bài 6</div>
+      <button class="modal-close" onclick="closeModal(null, 'modal-bai6')">&times;</button>
+    </div>
+    <div class="modal-body report-content">
+      <h1>BÁO CÁO: SỬ DỤNG AI CÓ TRÁCH NHIỆM TRONG HỌC TẬP VÀ NGHIÊN CỨU</h1>
+      <br>
+      <h2>I. Chính sách sử dụng AI trong học tập và nghiên cứu học thuật</h2>
+      <p>Trong kỷ nguyên số, các định chế giáo dục đại học hàng đầu tại Việt Nam và trên thế giới đang chủ động thích ứng, ban hành các thông tư quy định rõ ràng về việc cho phép sinh viên khai thác năng lực của AI (như ChatGPT) để hỗ trợ các hoạt động học tập, tuy nhiên bắt buộc phải tuân thủ nghiêm ngặt các điều khoản cốt lõi về tính liêm chính và trung thực học thuật. AI được định vị chính xác là một công cụ đồng hành tăng cường năng lực hỗ trợ, hoàn toàn không thể và không được phép thay thế cho tiến trình tư duy độc lập của người học.</p>
+      <p>Hệ thống khung chính sách của nhà trường áp đặt các nguyên tắc nền tảng sau:</p>
+      <ul>
+        <li>Tuyệt đối cấm hành vi sao chép nguyên văn (copy-paste) nguyên khối nội dung do AI tạo ra để nộp mà không qua quá trình xử lý, phân tích của cá nhân.</li>
+        <li>Bắt buộc phải tiến hành quy trình thẩm định, đối chiếu chéo để xác thực độ tin cậy và tính chính xác của các nguồn thông tin do AI cung cấp trước khi tích hợp vào bài làm.</li>
+        <li>Quy định rõ ràng nghĩa vụ phải thực hiện trích dẫn minh bạch, lập danh mục ghi chú công cụ phụ trợ khi có sử dụng kết quả từ AI trong bài nghiên cứu.</li>
+        <li>Nghiêm cấm triệt để việc sử dụng các thiết bị hay phần mềm AI để thực hiện hành vi gian lận trong phòng thi, các bài kiểm tra trực tuyến hoặc các bài đánh giá cá nhân độc lập.</li>
+        <li><strong>Nguyên tắc trách nhiệm tối cao:</strong> Người học là chủ thể duy nhất chịu trách nhiệm pháp lý và học thuật cuối cùng đối với toàn bộ nội dung sản phẩm nộp lên nhà trường.</li>
+      </ul>
+
+      <h2>II. Nhiệm vụ học tập cụ thể được thực hiện với sự hỗ trợ của AI</h2>
+      <h3>1. Nhiệm vụ học tập được chọn khảo sát</h3>
+      <p>Triển khai xây dựng bài nghiên cứu luận điểm ngắn với đề tài: <strong>“Ứng dụng của AI trong giáo dục hiện đại”</strong>.</p>
+      
+      <h3>2. Hệ thống các câu lệnh (Prompts) đã sử dụng điều khiển</h3>
+      <ul>
+        <li><strong>Prompt 1 (Khai phá ý tưởng tổng quan):</strong> <code>“Hãy giải thích AI được ứng dụng như thế nào trong giáo dục hiện đại.”</code></li>
+        <li><strong>Prompt 2 (Tạo sinh phân đoạn có giới hạn định lượng):</strong> <code>“Hãy viết đoạn văn ngắn khoảng 200 từ về lợi ích của AI trong học tập.”</code></li>
+        <li><strong>Prompt 3 (Hiệu chỉnh văn phong theo đối tượng tiếp nhận):</strong> <code>“Hãy tóm tắt nội dung bằng ngôn ngữ dễ hiểu dành cho đối tượng sinh viên năm nhất.”</code></li>
+      </ul>
+
+      <h3>3. Kết quả đầu ra thô trích xuất từ mô hình AI (Tóm tắt các trục nội dung)</h3>
+      <p>Hệ thống AI cung cấp các khối kiến thức nền tảng bao gồm: Khả năng cá nhân hóa lộ trình học tập cho từng người học; tự động hóa quy trình chấm điểm và phân tích thống kê lỗ hổng kiến thức; hệ thống Chatbot AI túc trực hỗ trợ giải đáp thắc mắc học liệu 24/7; và đóng vai trò công cụ định hướng, hỗ trợ sinh viên định vị tài liệu nghiên cứu nhanh chóng.</p>
+
+      <h3>4. Quy trình đánh giá, biên tập, chỉnh sửa và tích hợp đầu ra AI</h3>
+      <p>Để chuyển hóa các dữ liệu thô từ AI thành một sản phẩm học thuật mang đậm bản sắc tư duy cá nhân, tôi đã thực hiện quy trình xử lý nghiêm ngặt qua 5 bước:</p>
+      <ul>
+        <li><strong>Kiểm chứng nguồn tin:</strong> Sử dụng các công cụ tìm kiếm học thuật uy tín để xác minh lại toàn bộ các luận điểm khoa học mà AI đưa ra để đảm bảo không có sai sót.</li>
+        <li><strong>Cá nhân hóa văn phong (Rewriting):</strong> Diễn đạt lại hoàn toàn các câu từ theo thói quen lập luận và ngôn ngữ học thuật của bản thân, loại bỏ hoàn toàn "vị sáo rỗng" đặc trưng của văn bản máy tính.</li>
+        <li><strong>Tối ưu hóa dung lượng:</strong> Kiên quyết lược bỏ những ý kiến mang tính lặp đi lặp lại, dàn trải không cần thiết nhằm cô đọng nội dung.</li>
+        <li><strong>Bổ sung thực chứng:</strong> Trực tiếp viết bổ sung các ví dụ thực tế sống động về việc ứng dụng ChatGPT trong các tiết học thực hành lập trình tại Đại học Công nghệ.</li>
+        <li><strong>Tái cấu trúc logic:</strong> Sắp xếp lại trình tự các đoạn văn để tạo nên một mạch lập luận chặt chẽ, có tính phản biện cao, đảm bảo sản phẩm mang dấu ấn trí tuệ của con người.</li>
+      </ul>
+
+      <h3>5. Minh bạch hóa việc khai báo sử dụng AI</h3>
+      <p>Trong hồ sơ bài nộp, tôi thực hiện công bố minh bạch phần việc có sự tham gia của AI bao gồm các tác vụ: Hỗ trợ khơi mở ý tưởng dàn ý sơ bộ ban đầu; hỗ trợ tóm tắt các tài liệu tiếng Anh dài; và hỗ trợ gợi ý các cấu trúc câu từ diễn đạt đồng nghĩa. Toàn bộ các công đoạn quyết định lựa chọn thông tin cốt lõi, tư duy phản biện và viết bản thảo hoàn thiện 100% thuộc về năng lực của người học.</p>
+
+      <h2>III. Phân tích sâu các khía cạnh đạo đức liên quan đến AI trong học thuật</h2>
+      <h3>1. Ranh giới giữa hỗ trợ hợp pháp và gian lận học thuật</h3>
+      <p>AI là một người trợ lý học tập hợp pháp, có giá trị cao khi và chỉ khi được người học khai thác như một công cụ kích hoạt ý tưởng, học hỏi phương pháp luận trình bày khoa học, hoặc tra cứu mở rộng kiến thức nền tảng. Ngược lại, hành vi nộp nguyên văn văn bản do máy tính viết ra, mạo nhận đó là kết quả lao động trí tuệ của chính mình, được định nghĩa chính xác là hành vi gian lận học thuật nghiêm trọng. Điều này triệt tiêu hoàn toàn động lực học tập, làm thui chột khả năng tư duy sâu và vi phạm nghiêm trọng chuẩn mực đạo đức của một nhà nghiên cứu.</p>
+
+      <h3>2. Khủng hoảng quyền sở hữu trí tuệ và bài toán trích dẫn</h3>
+      <p>Bản chất dữ liệu đầu ra của AI là sự tổng hợp dựa trên các mô hình xác suất từ kho dữ liệu khổng lồ chứa tài sản trí tuệ của hàng triệu tác giả khác nhau mà chưa được xin phép tường minh. Do đó, người dùng không bao giờ được phép coi nội dung AI tạo ra là nguồn dữ liệu gốc đáng tin cậy tuyệt đối. Việc thực hiện trích dẫn minh bạch nguồn gốc và ghi rõ sự hỗ trợ của công cụ AI là giải pháp bắt buộc để thể hiện sự tôn trọng tối cao đối với quyền sở hữu trí tuệ và gia tăng tính chính danh cho công trình.</p>
+
+      <h3>3. Hệ quả dài hạn đối với tiến trình phát triển kỹ năng con người</h3>
+      <p><strong>Mặt tích cực:</strong> Tiết kiệm đáng kể quỹ thời gian cho các tác vụ thủ công lặp lại, giải phóng năng lượng để tập trung vào tư duy chiến lược và tiếp cận chân trời tri thức mới một cách nhanh chóng.</p>
+      <p><strong>Mặt tiêu cực (Nếu lạm dụng):</strong> Gây nên hội chứng suy giảm tư duy độc lập; hình thành tâm lý ỷ lại, phụ thuộc hoàn toàn vào công nghệ; làm suy thoái nghiêm trọng kỹ năng viết luận logic và năng lực tự nghiên cứu chuyên sâu - những kỹ năng sinh tồn cốt lõi trong môi trường học thuật.</p>
+
+      <h2>IV. Bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm</h2>
+      <ol>
+        <li>Chỉ định vị AI là công cụ trợ lực tăng cường hiệu suất, tuyệt đối không để AI thay thế bộ não của người học.</li>
+        <li>Luôn đặt mọi thông tin do AI cung cấp dưới lăng kính hoài nghi khoa học, bắt buộc kiểm chứng lại nguồn gốc.</li>
+        <li>Nói không với hành vi sao chép nguyên văn; mọi sản phẩm học thuật nộp lên phải là kết quả từ quá trình tư duy độc lập của bản thân.</li>
+        <li>Cam kết minh bạch tuyệt đối, tự giác khai báo cụ thể mức độ sử dụng AI trong mọi văn bản báo cáo khoa học.</li>
+        <li>Tôn trọng bản quyền tác giả; sử dụng AI để kích thích tư duy sáng tạo cá nhân thay vì triệt tiêu nó.</li>
+        <li>Chủ động làm chủ công nghệ, sử dụng AI làm bàn đạp nâng cao năng lực chuyên môn cá nhân, tránh rơi vào bẫy phụ thuộc.</li>
+        <li>Tuân thủ tuyệt đối mọi quy chế, quy định đào tạo và chính sách liêm chính học thuật của Đại học Quốc gia Hà Nội.</li>
+      </ol>
+
+      <h2>V. Infographic: “Sử dụng AI có trách nhiệm trong học thuật”</h2>
+      <div class="report-img-placeholder">
+        <strong>[ẤN PHẨM ĐỒ HỌA TRỰC QUAN ĐƯỢC TÍCH HỢP TRONG FILE]</strong><br>
+        • <strong>Nhóm Nên:</strong> Dùng AI học tập & tìm ý tưởng; Kiểm tra lại thông tin; Chỉnh sửa bằng suy nghĩ cá nhân; Trích dẫn minh bạch.<br>
+        • <strong>Nhóm Không Nên:</strong> Sao chép toàn bộ nội dung AI; Dùng AI để gian lận thi cử; Phụ thuộc hoàn toàn vào AI; Tin tuyệt đối mọi thông tin AI tạo ra.<br>
+        • <strong>Nguyên tắc quan trọng:</strong> Trung thực học thuật - Tư duy độc lập - Tôn trọng bản quyền - Sử dụng AI có đạo đức.<br>
+        • <strong>Quy trình 5 bước sử dụng AI có trách nhiệm:</strong> (1) Xác định mục tiêu -> (2) Sử dụng AI hỗ trợ -> (3) Kiểm tra & chọn lọc -> (4) Chỉnh sửa & viết lại -> (5) Trích dẫn & minh bạch.
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Kỹ năng</div>
+    <h2 class="section-title">Kỹ năng số đã tích lũy</h2>
+    <p class="section-desc">Các kỹ năng được hình thành và thực hành qua từng bài tập trong học kỳ.</p>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">🖥️ Kỹ năng máy tính cơ bản</div>
+        <div class="skill-item"><span class="skill-dot"></span>Quản lý tệp tin &amp; thư mục</div>
+        <div class="skill-item"><span class="skill-dot"></span>Đặt tên khoa học, có hệ thống</div>
+        <div class="skill-item"><span class="skill-dot"></span>Sử dụng Windows &amp; công cụ Office</div>
+        <div class="skill-item"><span class="skill-dot"></span>Chụp &amp; chú thích ảnh màn hình</div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">🔎 Tìm kiếm &amp; đánh giá thông tin</div>
+        <div class="skill-item"><span class="skill-dot"></span>Toán tử tìm kiếm nâng cao</div>
+        <div class="skill-item"><span class="skill-dot"></span>Google Scholar, PubMed</div>
+        <div class="skill-item"><span class="skill-dot"></span>Elicit &amp; Consensus (AI search)</div>
+        <div class="skill-item"><span class="skill-dot"></span>Đánh giá nguồn theo CRAAP</div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">🤖 Kỹ năng sử dụng AI</div>
+        <div class="skill-item"><span class="skill-dot"></span>Prompt Engineering hiệu quả</div>
+        <div class="skill-item"><span class="skill-dot"></span>AI tạo sinh: ChatGPT, Gemini</div>
+        <div class="skill-item"><span class="skill-dot"></span>Tạo nội dung số hỗ trợ AI</div>
+        <div class="skill-item"><span class="skill-dot"></span>Sử dụng AI có đạo đức</div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">🤝 Hợp tác &amp; quản lý dự án</div>
+        <div class="skill-item"><span class="skill-dot"></span>Trello — Kanban board</div>
+        <div class="skill-item"><span class="skill-dot"></span>Google Drive &amp; Docs</div>
+        <div class="skill-item"><span class="skill-dot"></span>Phối hợp nhóm trực tuyến</div>
+        <div class="skill-item"><span class="skill-dot"></span>Viết báo cáo cá nhân</div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">📊 Tổng hợp &amp; phân tích</div>
+        <div class="skill-item"><span class="skill-dot"></span>Systematic review tài liệu</div>
+        <div class="skill-item"><span class="skill-dot"></span>Bảng so sánh đa tiêu chí</div>
+        <div class="skill-item"><span class="skill-dot"></span>Tóm tắt &amp; nhận xét khoa học</div>
+        <div class="skill-item"><span class="skill-dot"></span>Trình bày dữ liệu rõ ràng</div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">🌐 Năng lực số chung</div>
+        <div class="skill-item"><span class="skill-dot"></span>Xây dựng Portfolio số</div>
+        <div class="skill-item"><span class="skill-dot"></span>Tư duy phản biện với AI</div>
+        <div class="skill-item"><span class="skill-dot"></span>Liêm chính học thuật</div>
+        <div class="skill-item"><span class="skill-dot"></span>Tự học &amp; tự tổ chức</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reflection">
+  <div class="section-inner">
+    <div class="section-label">Tổng kết</div>
+    <h2 class="section-title">Trải nghiệm &amp; cảm nhận</h2>
+    <p class="section-desc">Nhìn lại hành trình học tập và những điều rút ra từ môn học.</p>
+
+    <div class="reflection-card">
+      <p>
+        Môn <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân tạo</strong> đã mở ra cho mình một góc nhìn hoàn toàn mới về vai trò của công nghệ trong học tập và nghiên cứu. Là sinh viên Hệ Thống Thông Tin, mình vốn quen với tư duy định lượng và thực nghiệm — nhưng môn học này đã giúp mình hiểu rằng kỹ năng số không thể tách rời khỏi năng lực chuyên môn.
+      </p>
+      <p>
+        Bài tập khiến mình tâm đắc nhất là <strong>Bài 2 — Tìm kiếm học thuật</strong> và <strong>Bài 6 — AI có trách nhiệm</strong>. Việc phân tích 5 bài báo về AI trong Y tế không chỉ giúp mình hiểu về công nghệ mà còn rèn luyện tư duy đánh giá nguồn tài liệu — kỹ năng thiết yếu cho nghiên cứu khoa học sau này. Bài 6 thì buộc mình phải tự hỏi: "Mình đang dùng AI như thế nào — và điều đó có trung thực không?"
+      </p>
+      <p>
+        Thách thức lớn nhất là việc tổng hợp kiến thức từ nhiều lĩnh vực khác nhau và trình bày một cách mạch lạc, có cấu trúc. Nhưng chính quá trình đó đã giúp mình hình thành thói quen làm việc có hệ thống — điều mà mình tin sẽ theo suốt hành trình học tập và nghề nghiệp phía trước.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-name">Nguyễn Viết Tùng</div>
+  <div class="f-sub">Hệ Thống Thông Tin · Đại học Công nghệ – ĐHQG Hà Nội · Portfolio 2025–2026</div>
+  <div class="f-year">Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân tạo</div>
+</footer>
+
+<script>
+  function openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Khóa cuộn trang nền khi mở popup
+    }
+  }
+
+  function closeModal(event, modalId) {
+    // Nếu event có tồn tại, chỉ đóng khi bấm trúng overlay chứ không bấm trúng container
+    if (event && event.target !== event.currentTarget) return;
+    
+    const modal = document.getElementById(modalId);
+    if (modal) {
+      modal.classList.remove('active');
+      document.body.style.overflow = ''; // Mở lại cuộn trang bình thường
+    }
+  }
+
+  // Đóng modal bằng phím ESC
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      const activeModals = document.querySelectorAll('.modal-overlay.active');
+      activeModals.forEach(function(modal) {
+        modal.classList.remove('active');
+      });
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+
+</body>
+</html>
